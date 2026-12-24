@@ -6,6 +6,7 @@ const filterBar = document.querySelector('#filters');
 const dialog = document.querySelector('#detail');
 let category = 'Tout';
 const categories = ['Tout', 'Manteaux', 'Ensembles', 'Robes', 'Pulls'];
+if (grid) {
 for (const label of categories) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -17,17 +18,9 @@ function render() {
   for (const button of filterBar.children) button.setAttribute('aria-pressed', String(button.textContent === category));
   const shown = products.filter(p => category === 'Tout' || p.category === category);
   document.querySelector('#count').textContent = shown.length ? `${shown.length} pièce${shown.length === 1 ? '' : 's'}` : 'Aucune pièce pour ces filtres.';
-  grid.replaceChildren(...shown.map(p => {
-    const card = document.createElement('button');
-    card.className = 'card';
-    card.type = 'button';
-    card.innerHTML = '<img loading="lazy" alt=""><h3></h3><p class="price"></p>';
-    card.querySelector('img').src = p.photos[0].src;
-    card.querySelector('h3').textContent = p.name;
-    card.querySelector('.price').textContent = dh(centimes(p));
-    card.addEventListener('click', () => showProduct(p));
-    return card;
-  }));
+  for (const card of grid.children) card.hidden = category !== 'Tout' && category !== card.dataset.cat;
+}
+render();
 }
 function showProduct(p) {
   const content = document.querySelector('#detail-body');
@@ -69,4 +62,9 @@ function showProduct(p) {
 }
 document.querySelector('#close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-render();
+
+const itemPage=document.querySelector('main[data-item]');
+if(itemPage){
+ const item=products.find(p=>p.ref===itemPage.dataset.item);
+ document.querySelector('#gallery').onclick=()=>showProduct(item);
+}

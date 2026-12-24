@@ -3,6 +3,14 @@ const checkout = document.querySelector('#checkout');
 const orderForm = document.querySelector('#order-form');
 const orderStatus = document.querySelector('#order-status');
 let cart = [];
+function restoreCart(){
+try {
+ const saved=JSON.parse(sessionStorage.getItem('corner-cart')||'[]');
+ if(Array.isArray(saved))cart=saved.filter(i=>i&&Number.isInteger(i.qty)&&i.qty>0&&i.qty<=10&&products.some(p=>p.ref===i.ref&&p.sizes.split(',').map(x=>x.trim()).includes(i.size)&&p.colors.split(',').map(x=>x.trim()).includes(i.color))).slice(0,25);
+} catch {}
+}
+restoreCart();
+
 let requestId = null;
 let requestSignature = '';
 const cityInput = orderForm.elements.city;
@@ -66,14 +74,15 @@ function mountPurchase(container, product) {
       return;
     }
     requestId = null;
-    dialog.close();
+    if(dialog.open)dialog.close();
     orderStatus.textContent = '';
     renderBasket();
     showAddedNotice(product);
   });
-  container.querySelector('.detail > div:last-child').append(form);
+  (container.querySelector('#buy')||container.querySelector('.detail > div:last-child')).append(form);
 }
 function renderBasket() {
+  try{sessionStorage.setItem('corner-cart',JSON.stringify(cart))}catch{}
   const summary = document.querySelector('#order-lines');
   summary.replaceChildren();
   basketButton.textContent = 'Panier (' + cart.reduce((sum, item) => sum + item.qty, 0) + ')';
@@ -220,3 +229,6 @@ orderForm.addEventListener('submit', async event => {
     renderBasket();
   }
 });
+
+if(itemPage)mountPurchase(itemPage,products.find(p=>p.ref===itemPage.dataset.item));
+window.addEventListener('pageshow',event=>{if(event.persisted){restoreCart();renderBasket()}});

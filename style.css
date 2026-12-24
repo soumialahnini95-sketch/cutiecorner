@@ -132,3 +132,14 @@ header, footer { background:#fff5f8; }
 }
 .year-end-banner span { margin-inline-end:.25rem; color:#fbd0e0; }
 @media(max-width:420px){header .brand,footer .brand{font-size:clamp(1.1rem,5.6vw,1.45rem)}header,footer{flex-wrap:wrap;gap:8px}}
+.card[hidden]{display:none}
+.guide{max-width:900px;padding:0 6vw 64px;margin:auto}
+.guide h2,.fiche h1{font-size:clamp(2rem,4vw,3.65rem);letter-spacing:-.035em;margin-bottom:22px}
+.guide details{padding:18px 0;border-top:1px solid var(--line)}
+.guide summary{color:var(--wine);font-weight:600;cursor:pointer}
+.fiche{padding:0;margin:26px auto 64px;gap:clamp(20px,5vw,80px)}
+.fiche img{height:min(70vh,720px)}
+.fiche>div{min-width:0}
+#gallery{display:block;border:1px solid var(--line);background:var(--paper);color:var(--wine);border-radius:40px;margin:14px auto;padding:10px 22px}
+.fiche+.grid,.collection>h2+.grid{margin-top:22px}
+@media(max-width:580px){.fiche img{height:45vh}.filters button{min-height:44px}}
